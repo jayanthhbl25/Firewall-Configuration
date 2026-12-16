@@ -1,0 +1,35 @@
+# Task 4: Setup and Use a Firewall on Windows
+
+## Objective
+To configure and test basic firewall rules to allow or block network traffic.
+
+## Tool Used
+Windows Defender Firewall with Advanced Security.
+
+## Steps Performed
+
+1. Opened Windows Defender Firewall with Advanced Security using wf.msc.
+2. Inspected the existing inbound firewall rules.
+3. Created a new inbound firewall rule.
+4. Selected TCP as the protocol.
+5. Specified local port 23 (Telnet).
+6. Selected Block the connection.
+7. Applied the rule to Domain, Private, and Public profiles.
+8. Named the rule Block_Inbound_Telnet_Port_23.
+9. Verified the firewall rule using PowerShell.
+10. Confirmed that the rule was enabled, inbound, and configured to block TCP port 23.
+11. Tested connectivity using Test-NetConnection -ComputerName 127.0.0.1 -Port 23.
+12. Observed TcpTestSucceeded: False.
+13. Deleted the temporary test rule after completing the test.
+
+## Test Result
+
+The TCP connection attempt to localhost on port 23 failed.
+
+Note: This result alone does not establish that Windows Firewall blocked the connection, because no Telnet service may have been listening on the port.
+
+## Conclusion
+
+This task provided practical experience in managing Windows Firewall inbound rules, configuring port-based traffic filtering, verifying firewall configurations, and testing network connectivity.
+
+The temporary firewall rule was removed after testing.
